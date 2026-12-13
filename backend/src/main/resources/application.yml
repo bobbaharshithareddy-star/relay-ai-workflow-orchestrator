@@ -1,0 +1,55 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: relay
+  datasource:
+    # File-based H2: survives process restarts (required for the kill-and-resume drill).
+    # AUTO_SERVER=TRUE lets a separate worker process share the same database file.
+    url: ${RELAY_DB_URL:jdbc:h2:file:./relay-data/relaydb;AUTO_SERVER=TRUE}
+    username: ${RELAY_DB_USER:sa}
+    password: ${RELAY_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+relay:
+  # Bearer token for all platform APIs (webhooks use the per-workflow X-Relay-Secret instead)
+  api-token: ${RELAY_API_TOKEN:relay-demo-token}
+  mock-world-url: ${MOCK_WORLD_URL:http://localhost:9210}
+  http:
+    connect-timeout-ms: 3000
+    read-timeout-ms: 10000
+  worker:
+    enabled: ${RELAY_WORKER_ENABLED:true}
+    poll-interval-ms: 500
+    threads: 4
+    lease-seconds: 120
+    # Single-node deployments can safely clear stale leases at boot so a killed worker's runs resume immediately.
+    reclaim-on-startup: true
+  retry:
+    max-attempts: 3
+    base-backoff-ms: 1000
+  ai:
+    # mock | openai  (openai = any OpenAI-compatible API: Groq, OpenAI, Gemini OpenAI endpoint, Ollama)
+    provider: ${RELAY_AI_PROVIDER:mock}
+    base-url: ${RELAY_AI_BASE_URL:https://api.groq.com/openai/v1}
+    api-key: ${RELAY_AI_API_KEY:}
+    model: ${RELAY_AI_MODEL:llama-3.1-8b-instant}
+    timeout-ms: 30000
+    json-mode: true
+    # Redact e-mail addresses from free-text AI output before downstream nodes can use it
+    redact-emails-in-output: true
+
+logging:
+  level:
+    com.relay: INFO
+    org.hibernate.SQL: WARN

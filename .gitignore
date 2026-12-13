@@ -1,0 +1,20 @@
+# Java / Maven
+backend/target/
+backend/relay-data/
+*.class
+*.log
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# OS / misc
+.DS_Store
+__pycache__/
+.env

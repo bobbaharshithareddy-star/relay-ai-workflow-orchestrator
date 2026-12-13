@@ -1,0 +1,16 @@
+# Optional: PostgreSQL instead of the default file-based H2.
+#   docker compose up -d postgres
+#   run the backend with SPRING_PROFILES_ACTIVE=postgres
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: relay
+      POSTGRES_USER: relay
+      POSTGRES_PASSWORD: relay
+    ports:
+      - "5432:5432"
+    volumes:
+      - relay-pg:/var/lib/postgresql/data
+volumes:
+  relay-pg:

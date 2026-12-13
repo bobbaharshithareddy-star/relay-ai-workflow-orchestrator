@@ -1,0 +1,10 @@
+# Activate with: --spring.profiles.active=postgres  (or SPRING_PROFILES_ACTIVE=postgres)
+# Start the database with: docker compose up -d postgres
+spring:
+  datasource:
+    url: ${RELAY_DB_URL:jdbc:postgresql://localhost:5432/relay}
+    username: ${RELAY_DB_USER:relay}
+    password: ${RELAY_DB_PASSWORD:relay}
+  h2:
+    console:
+      enabled: false
