@@ -115,7 +115,7 @@ Command: `./scripts/kill_and_resume_drill.sh` (or the `.ps1` on Windows), or the
 [INFO] ------------------------------------------------------------------------
 
 Process finished with exit code 0
-
+screenshot smoke-test.png
 ```
 
 Run trace after resume (`GET /runs/<id>`), trimmed:
